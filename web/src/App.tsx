@@ -1,5 +1,8 @@
 import { Invoice } from './invoiceType.ts';
+
 import InvoiceTable from './InvoiceTable.tsx';
+
+import {useState} from 'react';
 
 const invoices: Invoice[] = [
             {
@@ -41,8 +44,17 @@ const invoices: Invoice[] = [
         ];
 
 export default function App() {
+    const [invoices, setInvoices] = useState<Invoice([]);
+
+    async function getInvoices() {
+        const response = await fetch('/api/invoices');
+        
+        const datas = await response.json();
+    }
+
     return <>
     <h1>Faturas</h1>
+
     <InvoiceTable datas={invoices} />
     </>;
 }
